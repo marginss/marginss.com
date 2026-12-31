@@ -1,0 +1,17 @@
+[Unit]
+Description=Sign and send daily token totals to marginss.com
+
+[Service]
+Type=oneshot
+UMask=0077
+TimeoutStartSec=25
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+LoadCredential=usage.pem:%h/.config/marginss/usage.pem
+BindReadOnlyPaths=%h/.local/bin/node %h/.local/state/marginss/tokens.json
+BindReadOnlyPaths=%h/marginss.com/tools/publish.mjs
+BindReadOnlyPaths=%h/marginss.com/deploy/snapshot.mjs
+UnsetEnvironment=NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS NODE_TLS_REJECT_UNAUTHORIZED
+ExecStart=%h/.local/bin/node %h/marginss.com/tools/publish.mjs

@@ -1,0 +1,54 @@
+/* Adapted from the coss ui button variants for native anchors and buttons.
+   See licenses/coss-ui.txt. The sky and project surfaces share these controls. */
+:root {
+  --radius:9px;
+  --control-h:40px;
+  --control-border:#1623372e;
+  --control-down:#152e4c18;
+  --control-shadow:0 1px 2px #0f172a12,0 1px 0 #0f172a05;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+[data-theme=dark] {
+  --control-border:#dae8ff38;
+  --control-down:#d1e4ff24;
+  --control-shadow:0 1px 2px #0003;
+}
+.control {
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  gap:8px;height:var(--control-h);padding:0 15px;white-space:nowrap;
+  font-size:14px;line-height:20px;font-weight:550;letter-spacing:-.01em;
+  border-radius:var(--radius);touch-action:manipulation;user-select:none
+}
+.control:where(.square) {width:var(--control-h);padding:0}
+.control :where(svg,img) {flex:none;width:17px;height:17px;pointer-events:none}
+.control.quiet {color:var(--muted)}
+.control.quiet:is(:focus-visible,[aria-pressed=true]) {color:var(--ink)}
+.control.primary {
+  background:var(--ink);color:var(--glass);border:1px solid var(--ink);
+  box-shadow:inset 0 1px 0 #fff2,var(--control-shadow);font-weight:600;
+}
+.control.primary svg {width:18px;height:18px;stroke-width:2.1;margin-right:-3px}
+.control.secondary {
+  color:var(--ink);background:var(--glass);border:1px solid var(--control-border);
+  box-shadow:inset 0 -1px 0 var(--soft),var(--control-shadow)
+}
+[data-theme=dark] .control.secondary {background:#ffffff08}
+[data-theme=dark] .control.primary {box-shadow:inset 0 -1px 0 #0a162b1f,var(--control-shadow)}
+@media(hover:hover) {
+  .control.quiet:enabled:hover,a.control.quiet:hover {color:var(--ink);background:var(--soft)}
+  .control.primary:hover {background:color-mix(in srgb,var(--ink) 91%,var(--glass))}
+  .control.secondary:hover {background:var(--soft);border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+}
+.control.quiet:active:not(:disabled) {background:var(--control-down)}
+.control:is(.primary,.secondary):active {box-shadow:inset 0 1px 3px #070d1a26}
+@media (pointer:coarse) {
+  :root {--control-h:44px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .control {transition:background-color .14s,color .14s,border-color .14s,box-shadow .14s,scale .16s var(--ease-out)}
+  .control:active:not(:disabled,[aria-disabled=true],.social) {scale:.975;transition-duration:.075s}
+  .control.primary svg {transition:transform .18s var(--ease-out)}
+  @media (hover:hover) {
+    .control.primary:hover:not(:active) svg {transform:translate(1px,-1px)}
+  }
+}

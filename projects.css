@@ -1,0 +1,56 @@
+#gallery {
+  grid-column:1/-1;
+  min-width:0;
+  margin-top:clamp(76px,10vh,120px);
+  /* Leave enough space for the heading to land just below the sticky navigation. */
+  --offset:clamp(32px,6svh,78px);
+  scroll-margin-top:var(--offset);
+  min-height:calc(100svh - var(--nav-space) - var(--offset) - var(--field));
+  padding-bottom:40px;
+}
+#gallery:focus {outline:none}
+#gallery-title {font-size:clamp(24px,2vw,28px);font-weight:620;letter-spacing:-.04em;line-height:1.2;margin-bottom:22px}
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:36px clamp(20px,2vw,28px);
+}
+.project {min-width:0}
+.project-preview {
+  display:block;position:relative;width:100%;aspect-ratio:1.96;
+  border-radius:12px;overflow:hidden;background:var(--soft);
+}
+.project-preview::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px var(--line);pointer-events:none
+}
+.project-preview :is(video,img) {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* Keep Night Ride's embedded title outside the landscape. */
+.ride-preview video {object-position:center top;width:120%;margin-left:-10%}
+.project-links {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 4px}
+.project-links h3 {font-size:20px;font-weight:610;line-height:1.25;letter-spacing:-.035em}
+.project-links h3 a {display:inline-flex;align-items:center;gap:6px;min-height:var(--control-h);border-radius:5px}
+.project-links svg {width:17px;height:17px;color:var(--muted)}
+.project-links .source {border-radius:50%}
+.project-links .source img {width:18px;height:18px;opacity:.68}
+[data-theme=dark] .source img {filter:invert(1)}
+.project-links .source:is(:hover,:focus-visible) img {opacity:1}
+.project-links a:is(:hover,:focus-visible) svg {color:var(--ink)}
+.project p {color:var(--muted);font-size:15px;line-height:1.55;letter-spacing:-.008em;text-wrap:pretty}
+@media (max-width:900px) {
+  #gallery {margin-top:22px;--offset:20px;padding-bottom:48px}
+  .project-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:619px) {
+  .project-grid {grid-template-columns:minmax(0,1fr)}
+  #gallery-title {margin-bottom:18px}
+  .project-links {margin-top:6px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .project-links svg,.project-preview img {transition:transform .22s var(--ease-out)}
+  @media (hover:hover) {
+    .project-links a:hover svg {transform:translate(1px,-1px)}
+    .project-preview:hover img {transform:scale(1.025)}
+  }
+}

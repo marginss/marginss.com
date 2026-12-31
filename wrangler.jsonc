@@ -1,0 +1,23 @@
+{
+  "name": "marginss-homepage",
+  "main": "deploy/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "routes": [
+    { "pattern": "marginss.com/*", "zone_name": "marginss.com" },
+    { "pattern": "www.marginss.com/*", "zone_name": "marginss.com" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "marginss-usage", "database_id": "5a591208-17be-4bc2-b712-2f6713817cf6", "jurisdiction": "eu" }
+  ],
+  "vars": {
+    "VICTUS_PUBLIC_KEY": "MCowBQYDK2VwAyEAxt2+t9aVRDt6sa80I/DA4x9R+28ZdEBISE5ZuUH/7es="
+  }
+}

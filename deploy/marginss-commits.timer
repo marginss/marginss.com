@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh marginss.com commit counts every ten minutes
+
+[Timer]
+OnCalendar=*:0/10
+RandomizedDelaySec=60
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+{
+  "name": "marginss-preview",
+  "private": true,
+  "scripts": {
+    "test": "node --test tools/*.test.mjs && npm run build && python tools/contrast_check.py",
+    "build": "node tools/build.mjs",
+    "site": "node tools/site.mjs",
+    "check:site": "npm run site && python tools/live_chart_check.py && python tools/loading_check.py && python tools/meadow_check.py dist",
+    "refresh": "node tools/refresh.mjs && npm run build"
+  }
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Sync native T3 Code token totals for marginss.com
+OnSuccess=marginss-publish.service
+
+[Service]
+Type=oneshot
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=90
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/state/marginss
+InaccessiblePaths=-%h/.config/marginss -%h/.config/.wrangler -%h/.ssh
+LoadCredential=t3-usage.token:%h/.config/marginss/t3-usage.token
+UnsetEnvironment=NODE_OPTIONS NODE_PATH
+ExecStart=%h/.local/bin/node %h/marginss.com/tools/capture.mjs

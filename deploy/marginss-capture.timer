@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh native marginss.com token totals each minute
+
+[Timer]
+OnCalendar=minutely
+Persistent=true
+AccuracySec=3s
+
+[Install]
+WantedBy=timers.target

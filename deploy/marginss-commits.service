@@ -1,0 +1,17 @@
+[Unit]
+Description=Read public GitHub commit counts for marginss.com
+
+[Service]
+Type=oneshot
+UMask=0077
+Nice=10
+TimeoutStartSec=300
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/.local/bin/node
+BindReadOnlyPaths=%h/marginss.com/tools
+BindPaths=%h/.local/state/marginss
+UnsetEnvironment=NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS NODE_TLS_REJECT_UNAUTHORIZED
+ExecStart=%h/.local/bin/node %h/marginss.com/tools/commits.mjs
