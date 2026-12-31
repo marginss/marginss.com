@@ -41,6 +41,17 @@ nav:has([aria-current]:active)::before{background:var(--control-down)}
 @media(forced-colors:active){
  nav .control[aria-current]{text-decoration:underline;text-underline-offset:4px}
 }
+/* The campaign's own red, sized to sit in the header beside the theme button. */
+.campaign{
+ margin-inline:auto 14px;padding:7px 13px;border-radius:7px;color:#fff;
+ background:linear-gradient(#d32f2f,#b71c1c);
+ font-size:13px;font-weight:650;line-height:18px;letter-spacing:-.005em;text-align:center;text-wrap:balance
+}
+.campaign .name{display:none}
+/* A full-height touch target around the slim label. */
+.campaign{position:relative}.campaign::after{content:"";position:absolute;inset:50% 0 auto;height:44px;translate:0 -50%}
+.campaign:active{background:#a31515}
+@media(hover:hover){.campaign:hover{background:linear-gradient(#c62828,#a31515)}}
 #theme{margin-right:-11px;border-radius:50%}
 #theme:focus-visible{outline-offset:-2px}
 #theme .theme-icon{width:22px;height:22px;fill:currentColor;stroke:none}
@@ -134,10 +145,16 @@ footer{margin-top:auto;height:var(--field);position:relative;pointer-events:none
  .tech{margin-top:35px}
  :root{--field:150px}
 }
+/* The campaign's name replaces its sentence where the header is short. */
+@media(max-width:760px){
+ .campaign .message{display:none}.campaign .name{display:inline}
+}
+@media(max-width:350px){nav .control svg{display:none}}
 @media(max-width:560px){
  :root{--field:115px;--paper:#f8fbff}
  .wrap{width:calc(100% - 48px)}
  html{--header-height:60px}nav .control{font-size:14px}
+ .campaign{margin-inline:auto;padding:6px 8px;font-size:12px;line-height:15px}
  /* Both charts, down to their month switch, fit a phone's first screen. */
  main.wrap{padding-top:12px;gap:22px}
  .identity{grid-template-columns:80px max-content;column-gap:16px}
