@@ -2,7 +2,7 @@
 
 Source code for [marginss.com](https://marginss.com), a personal homepage with live activity charts, a project gallery and a meadow at the bottom of the page. Built with plain HTML, CSS and JavaScript, without a framework or runtime dependencies, and hosted on Cloudflare Workers.
 
-The previous homepage lives on at [marginss.com/meadow](https://marginss.com/meadow). Its source is in [marginss/homepage](https://github.com/marginss/homepage).
+The previous homepage lives on at [marginss.com/meadow](https://marginss.com/meadow). Its source is in [marginss/archived-homepage](https://github.com/marginss/archived-homepage).
 
 ## Features
 
@@ -28,7 +28,7 @@ The website itself also includes the old homepage. Clone both repositories next 
 
 ```bash
 git clone https://github.com/marginss/marginss.com.git
-git clone https://github.com/marginss/homepage.git
+git clone https://github.com/marginss/archived-homepage.git homepage
 cd marginss.com
 npm run site
 npx wrangler dev
