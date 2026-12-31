@@ -138,10 +138,11 @@ footer{margin-top:auto;height:var(--field);position:relative;pointer-events:none
  :root{--field:115px;--paper:#f8fbff}
  .wrap{width:calc(100% - 48px)}
  html{--header-height:60px}nav .control{font-size:14px}
- main.wrap{padding-top:34px;gap:28px}
+ /* Both charts, down to their month switch, fit a phone's first screen. */
+ main.wrap{padding-top:12px;gap:22px}
  .identity{grid-template-columns:80px max-content;column-gap:16px}
  h1{font-size:31px}.role{font-size:15px}
- dl{margin:24px 0 18px}
+ dl{margin:20px 0 15px}
  /* Five per row keeps comfortable touch targets, with tools on two rows. */
  .tech ul{grid-template-columns:repeat(5,44px);row-gap:12px;width:calc(var(--chart-width,100%) + 16px);margin:5px -8px 0}
  .tech [data-hint]::after{top:calc(100% - 3px)}.tech .hint-above::after{top:auto;bottom:calc(100% - 3px)}
