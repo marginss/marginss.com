@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 dist = Path(__file__).resolve().parents[1] / "dist"
 site = "https://portfolio.test/"
-LATE = ("/grass", "/blades", "/clouds", "/ride-cover", "/train-cover")
+LATE = ("/grass", "/blades", "/clouds", "/ride-cover", "/meadow-cover", "/train-cover")
 
 
 def check(browser, width, height, hold):

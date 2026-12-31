@@ -150,8 +150,8 @@ with sync_playwright() as pw:
             }""")
             p.emulate_media(reduced_motion="reduce")
             p.wait_for_function("() => [...document.querySelectorAll('#gallery video')].every(v => v.paused)")
-            # With reduced motion, both silent previews remain manually playable.
-            for selector in ('.ride-preview', '.train-preview'):
+            # With reduced motion, silent previews remain manually playable.
+            for selector in ('.ride-preview', '.meadow-preview', '.train-preview'):
                 preview = gallery.locator(selector)
                 preview.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
                 preview.tap() if width < 500 else preview.click()
