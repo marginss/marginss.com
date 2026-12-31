@@ -51,7 +51,7 @@ main.wrap{display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:8%;pad
 .identity{display:grid;grid-template-columns:max-content}
 .portrait{display:block;width:0;min-width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:50%;box-shadow:0 1px 3px #26405a0a}
 h1{font-size:clamp(36px,3.15vw,44px);font-weight:650;line-height:1.1;letter-spacing:-.052em;margin:19px 0 5px}
-.role{font-size:18px;color:var(--muted);letter-spacing:-.015em}
+.role{width:0;min-width:100%;white-space:nowrap;font-size:18px;color:var(--muted);letter-spacing:-.015em}
 dl{display:flex;gap:clamp(22px,3vw,48px);margin:38px 0 30px}
 dt,.tech h2{font-size:14px;font-weight:550;line-height:1.3;letter-spacing:0;color:var(--muted)}
 dt{font-size:13px}
@@ -124,7 +124,10 @@ footer{margin-top:auto;height:var(--field);position:relative;pointer-events:none
 @media(max-width:900px){
  .wrap{width:min(690px,84%)}
  main.wrap{grid-template-columns:minmax(0,1fr);padding-top:48px;gap:38px}
- h1{font-size:34px;margin:14px 0 3px}.role{font-size:16px}
+ /* Beside the picture, the name and role leave more room for the page. */
+ .identity{grid-template-columns:88px max-content;column-gap:18px}
+ .portrait{grid-row:1/3}
+ h1{align-self:end;font-size:34px;margin:0 0 2px}.role{font-size:16px}
  .intro{max-width:none;font-size:16px}
  dl{margin:28px 0 21px;gap:38px}
  .socials{margin-top:12px}
@@ -136,6 +139,7 @@ footer{margin-top:auto;height:var(--field);position:relative;pointer-events:none
  .wrap{width:calc(100% - 48px)}
  html{--header-height:60px}nav .control{font-size:14px}
  main.wrap{padding-top:34px;gap:28px}
+ .identity{grid-template-columns:80px max-content;column-gap:16px}
  h1{font-size:31px}.role{font-size:15px}
  dl{margin:24px 0 18px}
  /* Five per row keeps comfortable touch targets, with tools on two rows. */
